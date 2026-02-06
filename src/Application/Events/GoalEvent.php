@@ -2,7 +2,7 @@
 
 namespace App\Application\Events;
 
-class FoulEvent extends AbstractEvent
+class GoalEvent extends AbstractEvent
 {
     public function Register($request, $response, $args)
     {
