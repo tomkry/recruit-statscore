@@ -2,11 +2,14 @@
 
 declare(strict_types=1);
 
-use App\Application\Actions\User\ViewUserAction;
 use Psr\Http\Message\ResponseInterface as Response;
 use Psr\Http\Message\ServerRequestInterface as Request;
 use Slim\App;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
+use App\Application\Events\FoulEvent;
+use App\Application\Events\GoalEvent;
+use App\Application\Statistics;
+
 
 return function (App $app) {
     $app->options('/{routes:.*}', function (Request $request, Response $response) {
@@ -20,16 +23,17 @@ return function (App $app) {
         return $response;
     });
 
-    // - [ ] System accurately logs and updates statistics upon receiving a **goal** event,
-    // including details such as scorer, assisting player, team, minute, and match ID.
-    $app->get('/goal/{matchId}', GoalEvent::class);
+    $app->group('/events', function (Group $group) {
+        $group->get('/{eventId}', [GoalEvent::class, '']);
+        $group->post('/goal/{matchId}', [GoalEvent::class, 'Register']);
+        $group->post('/foul/{matchId}', [FoulEvent::class, 'Register']);
+    });
 
-    // - [ ] System accurately logs and updates records upon receiving a **foul** event,
-    // including details such as player at fault, affected player, team, match ID, and precise time of the foul.
-    $app->get('/foul/{matchId}', FoulEvent::class);
-
+    /**
+     * statistics routing
+     */
     $app->group('/statistics', function (Group $group) {
-        $group->get('/{matchId}', ViewUserAction::class);
-        $group->get('/{matchId}/{teamId}', ViewUserAction::class);
+        $group->get('/{matchId}', [Statistics::class, 'GetMatch']);
+        $group->get('/{matchId}/{teamId}', [Statistics::class, 'GetMatchTeam']);
     });
 };
