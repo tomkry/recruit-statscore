@@ -7,6 +7,7 @@ volumes:
 services:
     slim:
         build: .
+        hostname: slim
         working_dir: /var/www
         command: php -S 0.0.0.0:8080 -t public
         environment:
@@ -20,6 +21,7 @@ services:
 
     redis:
         image: "redis:alpine"
+        hostname: redis
         ports:
             - "6379:6379"
         volumes:
