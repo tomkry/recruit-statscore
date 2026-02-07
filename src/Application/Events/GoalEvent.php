@@ -4,11 +4,16 @@ namespace App\Application\Events;
 
 class GoalEvent extends AbstractEvent
 {
-    public function Register($request, $response, $args)
+    protected $requiredFields = ['scorer', 'assistingPlayer', 'teamId', 'minute', 'matchId'];
+    public function register($request, $response, $args)
     {
-    // - [ ] System accurately logs and updates statistics upon receiving a **goal** event,
-    // including details such as scorer, assisting player, team, minute, and match ID.
-        $response->getBody()->write("Goal event received for match ID: " . $args['matchId']);
+        try {
+            $response = parent::register($request, $response, $args);
+        } catch (\Exception $e) {
+            $response->getBody()->write("Error processing data: " . $e->getMessage());
+            $response->withStatus(400);
+        }
+
         return $response;
     }
 }

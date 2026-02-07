@@ -4,16 +4,16 @@ namespace App\Application\Events;
 
 class FoulEvent extends AbstractEvent
 {
-    public function Register($request, $response, $args)
+    protected $requiredFields = ['playerAtFault', 'affectedPlayer', 'teamId', 'matchId', 'minute', 'timestamp'];
+    public function register($request, $response, $args)
     {
-    // - [ ] System accurately logs and updates records upon receiving a **foul** event,
-    // including details such as player at fault, affected player, team, match ID, and precise time of the foul.
+        try {
+            $response = parent::register($request, $response, $args);
+        } catch (\Exception $e) {
+            $response->getBody()->write("Error processing data: " . $e->getMessage());
+            $response->withStatus(400);
+        }
 
-
-        $response->getBody()->write(
-            "Foul event received for match ID: " . $args['matchId']
-            . $request->getBody()->getContents() // Assuming the request body contains the player at fault
-            );
         return $response;
     }
 }

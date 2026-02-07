@@ -8,6 +8,7 @@ use Slim\App;
 use Slim\Interfaces\RouteCollectorProxyInterface as Group;
 use App\Application\Events\FoulEvent;
 use App\Application\Events\GoalEvent;
+use App\Application\Events\Event;
 use App\Application\Statistics;
 
 
@@ -24,7 +25,7 @@ return function (App $app) {
     });
 
     $app->group('/events', function (Group $group) {
-        $group->get('/{eventId}', [GoalEvent::class, 'getEvent']);
+        $group->get('/{eventId}', [Event::class, 'getEvent']);
         $group->post('/goal/{matchId}', [GoalEvent::class, 'register']);
         $group->post('/foul/{matchId}', [FoulEvent::class, 'register']);
     });
