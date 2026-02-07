@@ -24,9 +24,9 @@ return function (App $app) {
     });
 
     $app->group('/events', function (Group $group) {
-        $group->get('/{eventId}', [GoalEvent::class, '']);
-        $group->post('/goal/{matchId}', [GoalEvent::class, 'Register']);
-        $group->post('/foul/{matchId}', [FoulEvent::class, 'Register']);
+        $group->get('/{eventId}', [GoalEvent::class, 'getEvent']);
+        $group->post('/goal/{matchId}', [GoalEvent::class, 'register']);
+        $group->post('/foul/{matchId}', [FoulEvent::class, 'register']);
     });
 
     /**
