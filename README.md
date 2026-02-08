@@ -41,12 +41,7 @@ The following business requirements must be met by the solution:
 docker compose up --build -d
 ```
 
-2. Build and run the container:
-```bash
-docker exec -it football_events_app composer install
-```
-
-3. The application will be available at: `http://localhost:8000`
+2. The application will be available at: `http://localhost:8080`
 
 ## Usage
 
@@ -55,57 +50,38 @@ docker exec -it football_events_app composer install
 Send a POST request with a foul event:
 
 ```bash
-curl -X POST http://localhost:8000/event \
+curl -X POST http://localhost:8080/event/foul/123 \
   -H "Content-Type: application/json" \
-  -d '{"type": "foul", "player": "William Saliba", "team_id": "arsenal", "match_id": "m1", "minute": 45, "second": 34}'
+  -d '{ "playerAtFault": "Adam Kobzik", "timestamp": 123, "minute": 13, "teamId": 3432,  "affectedPlayer": "Xavi" }'
 ```
 
-### Example Response
+### Goal Event
 
-Both events return a similar response structure:
-
-```json
-{
-  "status": "success",
-  "message": "Event saved successfully",
-  "event": {
-    "type": "foul",
-    "timestamp": 1729599123,
-    "data": {
-      "type": "foul",
-      "player": "William Saliba",
-      "team_id": "arsenal",
-      "match_id": "m1",
-      "minute": 45,
-      "second": 34
-    }
-  }
-}
-```
-
-### Statistics Endpoint
-
-Get team statistics for a specific match:
+Send a POST request with a goal event:
 
 ```bash
-curl "http://localhost:8000/statistics?match_id=m1&team_id=arsenal"
+curl -X POST http://localhost:8080/event/goal/123 \
+  -H "Content-Type: application/json" \
+  -d '{ "scorer":"Adam Kobzik", "timestamp":123, "minute": 44, "teamId":3432, "assistingPlayer":"Xavi" }'
 ```
 
-Get all team statistics for a match:
+### Get Event Info
+
+Send a GET request to get full event info. Use event ID gathered from goal or foul registration response
 
 ```bash
-curl "http://localhost:8000/statistics?match_id=m1"
+curl -X GET http://localhost:8080/events/1231770487345585-0
 ```
 
-Example response:
-```json
-{
-  "match_id": "m1",
-  "team_id": "arsenal",
-  "statistics": {
-    "fouls": 2
-  }
-}
-```
+### WebSocket instant notification
 
-Foul events automatically update team statistics (fouls counter) for the specified team in the given match.
+Connect to the WebSocket from node server. Using POSTman or Bruno.
+
+```
+ws://127.0.0.1:3000/game/123
+```
+# Notes
+
+I used docker image for php server, redis for storing events, node to start server with WebSocket communication protocol.
+PHP application is based on SlimPHP framework, especially for routig, but also DI.
+I decided not to implement statistics to be fair against given time rule.
