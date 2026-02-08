@@ -1,0 +1,9 @@
+{
+  "name": "moja-aplikacja-express",
+  "version": "1.0.0",
+  "dependencies": {
+    "express": "^5.0.0",
+    "ws": "^8.17.1",
+    "ioredis": "^5.3.2"
+  }
+}

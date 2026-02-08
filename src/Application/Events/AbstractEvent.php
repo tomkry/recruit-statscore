@@ -34,7 +34,7 @@ abstract class AbstractEvent
         $matchId = $data['matchId'];
         // Publish event data to Redis channel
         $eventId = $this->redis->xadd("event", $data);
-        $this->redis->publish("event:{$matchId}", json_encode($data));
+        $this->redis->publish("game:{$matchId}", json_encode($data));
         return $eventId;
     }
 

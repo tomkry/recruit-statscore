@@ -1,6 +1,7 @@
 volumes:
     vendor:
     redis-data:
+    node_modules:
     logs:
         driver: local
 
@@ -26,3 +27,14 @@ services:
             - "6379:6379"
         volumes:
             - redis-data:/data
+
+    node:
+        build:
+            context: ./node
+        hostname: node
+        working_dir: /app
+        ports:
+            - "3000:3000"
+        volumes:
+            - ./node:/app
+            - node_modules:/app/node_modules
